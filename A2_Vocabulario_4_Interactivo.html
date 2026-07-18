@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vocabulario 4 · Español Médico A2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--graf:#36454F;--graf-d:#1F262B;--amber:#E8A33D;--amber-d:#B57B1E;--mustard:#F7EED9;--mustard-d:#F0E2C2;--ink:#2E3438;--muted:#7C878E;--ok:#27AE60;--bad:#C0392B}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--mustard);color:var(--ink);min-height:100vh}
+.wrap{max-width:960px;margin:0 auto;padding:24px 20px 60px}
+header{background:var(--graf);border-radius:16px;padding:26px 30px;color:#fff;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;right:-70px;top:-90px;width:240px;height:240px;border-radius:50%;background:rgba(232,163,61,.22)}
+.kicker{font-size:11px;font-weight:700;letter-spacing:.18em;color:var(--amber);text-transform:uppercase}
+h1{font-family:'Fraunces',Cambria,serif;font-size:clamp(24px,5vw,36px);margin:6px 0 4px}
+.sub{color:#cfd6da;font-size:14px}
+.tabs{display:flex;gap:8px;margin:20px 0 12px;flex-wrap:wrap}
+.tab{flex:1;min-width:120px;border:none;background:#fff;color:var(--graf);font:600 14px 'Inter';padding:12px 10px;border-radius:12px;cursor:pointer;box-shadow:0 1px 3px rgba(31,38,43,.08);transition:.15s}
+.tab:hover{transform:translateY(-1px)}
+.tab.active{background:var(--graf);color:#fff}
+.tab .n{display:block;font-size:11px;font-weight:500;color:var(--muted);margin-top:2px}
+.tab.active .n{color:var(--amber)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.chip{border:1.5px solid var(--mustard-d);background:#fff;color:var(--ink);font:500 12px 'Inter';padding:6px 12px;border-radius:999px;cursor:pointer}
+.chip.active{background:var(--amber);border-color:var(--amber);color:var(--graf-d);font-weight:700}
+.panel{display:none}.panel.active{display:block}
+.card-stage{perspective:1200px;margin:0 auto;max-width:560px}
+.flashcard{position:relative;width:100%;height:300px;cursor:pointer;transform-style:preserve-3d;transition:transform .5s}
+.flashcard.flipped{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:30px;text-align:center}
+.face.front{background:#fff;box-shadow:0 4px 18px rgba(31,38,43,.10)}
+.face.back{background:var(--graf);color:#fff;transform:rotateY(180deg)}
+.face .cat{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--amber-d)}
+.face.back .cat{color:var(--amber)}
+.face .term{font-family:'Fraunces',serif;font-size:clamp(20px,4.2vw,30px);font-weight:700;color:var(--graf)}
+.face.back .term{color:#fff}
+.face .art{font-size:15px;color:var(--muted);font-weight:600}
+.face .hint{font-size:12px;color:var(--muted)}
+.face.back .hint{color:#b8c2c8}
+.cardbar{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:16px;flex-wrap:wrap}
+.btn{border:none;border-radius:12px;padding:12px 20px;font:600 14px 'Inter';cursor:pointer;transition:.15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.primary{background:var(--amber);color:var(--graf-d)}
+.btn.ghost{background:#fff;color:var(--graf);box-shadow:0 1px 3px rgba(31,38,43,.08)}
+.counter{font:600 14px 'Inter';color:var(--graf)}
+.qcard{background:#fff;border-radius:20px;padding:28px;box-shadow:0 4px 18px rgba(31,38,43,.08);max-width:640px;margin:0 auto}
+.qprompt{font-size:13px;color:var(--muted);margin-bottom:6px}
+.qterm{font-family:'Fraunces',serif;font-size:clamp(19px,3.6vw,26px);font-weight:700;color:var(--graf);margin-bottom:20px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:560px){.opts{grid-template-columns:1fr}}
+.opt{border:2px solid var(--mustard-d);background:var(--mustard);border-radius:12px;padding:14px;font:500 15px 'Inter';color:var(--ink);cursor:pointer;text-align:left;transition:.15s}
+.opt:hover:not(:disabled){border-color:var(--amber)}
+.opt.correct{background:#e8f6ee;border-color:var(--ok);color:#14532d;font-weight:700}
+.opt.wrong{background:#fbeae8;border-color:var(--bad);color:#7f1d1d}
+.opt:disabled{cursor:default}
+.progressbar{height:8px;background:var(--mustard-d);border-radius:99px;overflow:hidden;margin-bottom:20px}
+.progressbar>div{height:100%;background:var(--amber);width:0%;transition:width .3s}
+.score{font:700 15px 'Inter';color:var(--graf)}
+.match-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:640px){.match-grid{grid-template-columns:repeat(2,1fr)}}
+.mcell{border:2px solid transparent;background:#fff;border-radius:12px;min-height:74px;padding:10px;font:600 13px 'Inter';color:var(--graf);cursor:pointer;box-shadow:0 1px 3px rgba(31,38,43,.08);display:flex;align-items:center;justify-content:center;text-align:center;transition:.15s}
+.mcell.en{background:var(--graf);color:#fff;font-weight:500}
+.mcell.sel{border-color:var(--amber);transform:scale(1.03)}
+.mcell.done{opacity:.18;pointer-events:none}
+.mcell.shake{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.statbar{display:flex;gap:16px;justify-content:center;margin:0 0 16px;font:600 14px 'Inter';color:var(--graf);flex-wrap:wrap}
+.statbar span b{color:var(--amber-d)}
+.finish{text-align:center;padding:36px 20px}
+.finish .emoji{font-size:44px}
+.finish h2{font-family:'Fraunces',serif;color:var(--graf);margin:10px 0 6px;font-size:28px}
+footer{text-align:center;margin-top:34px;font-size:12.5px;color:var(--muted)}
+footer a{color:var(--amber-d);font-weight:600}
+button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Español Médico A2 · Vocabulario 4</div>
+    <h1>Vocabulario 4 · interactivo</h1>
+    <div class="sub">El cerebro: estructuras, química, salud mental y sustancias · 167 términos · 4 juegos para practicar</div>
+  </header>
+
+  <div class="tabs" role="tablist">
+    <button class="tab active" data-panel="cards">🃏 Tarjetas<span class="n">ES → EN</span></button>
+    <button class="tab" data-panel="quiz">✅ Quiz<span class="n">10 preguntas</span></button>
+    <button class="tab" data-panel="match">🔗 Emparejar<span class="n">contra el reloj</span></button>
+    <button class="tab" data-panel="art">📝 El artículo<span class="n">el · la · los · las</span></button>
+  </div>
+  <div class="chips" id="chips"></div>
+
+  <section class="panel active" id="panel-cards">
+    <div class="card-stage">
+      <div class="flashcard" id="flashcard" tabindex="0" role="button" aria-label="Tarjeta, pulsa para voltear">
+        <div class="face front"><div class="cat" id="fc-cat"></div><div class="art" id="fc-art"></div><div class="term" id="fc-es"></div><div class="hint">Haz clic para ver la traducción</div></div>
+        <div class="face back"><div class="cat" id="fc-cat2"></div><div class="term" id="fc-en"></div><div class="hint">Haz clic para volver</div></div>
+      </div>
+      <div class="cardbar">
+        <button class="btn ghost" id="fc-prev">← Anterior</button>
+        <span class="counter" id="fc-count"></span>
+        <button class="btn ghost" id="fc-next">Siguiente →</button>
+        <button class="btn primary" id="fc-shuffle">🔀 Barajar</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-quiz">
+    <div class="qcard"><div class="progressbar"><div id="q-progress"></div></div><div id="q-body"></div></div>
+  </section>
+
+  <section class="panel" id="panel-match">
+    <div class="statbar"><span>⏱ Tiempo: <b id="m-time">0 s</b></span><span>🏆 Mejor: <b id="m-best">—</b></span><span>Parejas: <b id="m-pairs">0/8</b></span></div>
+    <div class="match-grid" id="m-grid"></div>
+    <div class="cardbar"><button class="btn primary" id="m-new">🔄 Nueva ronda</button></div>
+  </section>
+
+  <section class="panel" id="panel-art">
+    <div class="qcard"><div class="progressbar"><div id="a-progress"></div></div><div id="a-body"></div></div>
+  </section>
+
+  <footer>Curso <b>Español Médico A2</b> · AWLCI · Vocabulario 4 · <a href="https://quizlet.com/678613134/a2-list-4-flash-cards/" target="_blank" rel="noopener">Lista también disponible en Quizlet ↗</a><br>© Catalina Espinosa</footer>
+</div>
+
+<script>
+const V=[["El", "Sistema nervioso somático", "somatic nervous system", 0], ["El", "Sistema nervioso central / SNC", "central nervous system (CNS)", 0], ["El", "Sistema nervioso periférico", "peripheral nervous system", 0], ["El", "Sistema nervioso autónomo", "autonomic nervous system", 0], ["El", "Sistema nervioso parasimpático", "parasympathetic nervous system", 0], ["El", "Sistema nervioso simpático", "sympathetic nervous system", 0], ["El", "Cerebro", "brain", 0], ["El", "Tronco del encéfalo / tallo cerebral", "brainstem", 0], ["La", "Médula espinal", "spinal cord", 0], ["El", "Nervio", "nerve", 0], ["La", "Neurona", "neuron", 0], ["El", "Cerebro anterior", "forebrain", 0], ["El", "Lóbulo frontal / la corteza prefrontal", "frontal lobe / prefrontal cortex", 0], ["El", "Lóbulo parietal", "parietal lobe", 0], ["El", "Lóbulo temporal", "temporal lobe", 0], ["El", "Lóbulo occipital", "occipital lobe", 0], ["El", "Hemisferio derecho", "right hemisphere", 0], ["El", "Hemisferio izquierdo", "left hemisphere", 0], ["El", "Cuerpo calloso", "corpus callosum", 0], ["La", "Corteza cerebral", "cerebral cortex", 0], ["La", "Corteza auditiva", "auditory cortex", 0], ["La", "Corteza visual", "visual cortex", 0], ["La", "Corteza motor", "motor cortex", 0], ["La", "Corteza somatosensorial", "somatosensory cortex", 0], ["El", "Sistema límbico", "limbic system", 0], ["El", "Tálamo", "thalamus", 0], ["El", "Hipotálamo", "hypothalamus", 0], ["La", "Amígdala", "amygdala", 0], ["El", "Hipocampo", "hippocampus", 0], ["El", "Cerebro medio / el mesencéfalo", "midbrain", 0], ["El", "Cerebro posterior / el romboencéfalo", "hindbrain", 0], ["El", "Cerebelo", "cerebellum", 0], ["La", "Protuberancia / el puente de Varolio", "pons", 0], ["El", "Bulbo raquídeo / la médula oblonga", "medulla oblongata", 0], ["Los", "Ganglios basales", "basal ganglia", 0], ["El", "Neurotransmisor", "neurotransmitter", 1], ["La", "Epinefrina", "epinephrine", 1], ["La", "Norepinefrina / la noradrenalina", "norepinephrine", 1], ["La", "Dopamina", "dopamine", 1], ["La", "Serotonina", "serotonin", 1], ["El", "Ácido gamma-amino butírico / AGAB", "GABA", 1], ["La", "Acetilcolina", "acetylcholine", 1], ["El", "Glutamato", "glutamate", 1], ["Las", "Endorfinas", "endorphins", 1], ["La", "Oxitocina", "oxytocin", 2], ["La", "Hormona antidiurética / HAD", "antidiuretic hormone (ADH)", 2], ["La", "Melatonina", "melatonin", 2], ["La", "Hormona del crecimiento / GH", "growth hormone (GH)", 2], ["La", "Prolactina", "prolactin", 2], ["La", "Tiroxina", "thyroxine", 2], ["La", "Psicopatología", "psychopathology", 3], ["La", "Salud mental", "mental health", 3], ["La", "Depresión", "depression", 3], ["El", "Trastorno de ansiedad generalizado / TAG", "generalized anxiety disorder (GAD)", 3], ["El", "Ataque de pánico", "panic attack", 3], ["La", "Ansiedad social", "social anxiety", 3], ["La", "Esquizofrenia", "schizophrenia", 3], ["El", "Trastorno bipolar", "bipolar disorder", 3], ["El", "Trastorno alimenticio", "eating disorder", 3], ["La", "Anorexia", "anorexia", 3], ["La", "Bulimia", "bulimia", 3], ["El", "Trastorno obsesivo compulsivo / TOC", "obsessive-compulsive disorder (OCD)", 3], ["El", "Trastorno límite de la personalidad / TLP", "borderline personality disorder (BPD)", 3], ["El", "Trastorno narcisista de la personalidad / TNP", "narcissistic personality disorder (NPD)", 3], ["El", "Trastorno de estrés postraumático / TEPT", "post-traumatic stress disorder (PTSD)", 3], ["El", "Trastorno de identidad disociativa / TID", "dissociative identity disorder (DID)", 3], ["El", "Fetiche", "fetish", 3], ["La", "Fobia", "phobia", 3], ["El", "Traumatismo encéfalo craneano / TEC", "traumatic brain injury (TBI)", 3], ["El", "Trastorno del neurodesarrollo", "neurodevelopmental disorder", 3], ["El", "Trastorno del espectro autista / TEA", "autism spectrum disorder (ASD)", 3], ["El", "Autismo", "autism", 3], ["El", "Síndrome de Down", "Down syndrome", 3], ["El", "Síndrome de Tourette", "Tourette syndrome", 3], ["El", "Trastorno de déficit de atención hiperactiva / TDAH", "ADHD", 3], ["El", "Trastorno de tic", "tic disorder", 3], ["La", "Afasia", "aphasia", 3], ["La", "Apraxia", "apraxia", 3], ["La", "Dislexia", "dyslexia", 3], ["La", "Disartria", "dysarthria", 3], ["El", "Tartamudeo", "stuttering", 3], ["La", "Autopercepción", "self-perception", 3], ["La", "Sustancia / la droga", "substance / drug", 4], ["El", "Medicamento con receta", "prescription medication", 4], ["La", "Adicción / la drogadicción", "addiction", 4], ["La", "Dependencia / la adicción", "dependence", 4], ["El", "Abuso de sustancias", "substance abuse", 4], ["El", "Síndrome de abstinencia / la abstinencia", "withdrawal syndrome", 4], ["El", "Adicto / el drogadicto", "addict", 4], ["El", "Narcótico / el opioide / el opiáceo", "narcotic / opioid", 4], ["El", "Analgésico", "painkiller / analgesic", 4], ["La", "Morfina", "morphine", 4], ["La", "Codeína", "codeine", 4], ["La", "Tebaína", "thebaine", 4], ["La", "Hidrocodona", "hydrocodone", 4], ["La", "Aspirina", "aspirin", 4], ["El", "Acetaminofeno / el acetaminofén", "acetaminophen", 4], ["La", "Oxicodona", "oxycodone", 4], ["El", "Fentanilo", "fentanyl", 4], ["Los", "Antiinflamatorios no esteroideos / AINEs", "NSAIDs", 4], ["El", "Depresivo", "depressant", 4], ["El", "Antidepresivo", "antidepressant", 4], ["La", "Benzodiazepina", "benzodiazepine", 4], ["El", "Estimulante", "stimulant", 4], ["El", "Anestésico", "anesthetic", 4], ["El", "Sedante/ el tranquilizante", "sedative / tranquilizer", 4], ["El", "Alucinógeno", "hallucinogen", 4], ["La", "Droga recreativa", "recreational drug", 4], ["La", "Heroína", "heroin", 4], ["La", "Cocaína", "cocaine", 4], ["La", "Metanfetamina", "methamphetamine", 4], ["La", "Nicotina", "nicotine", 4], ["El", "Tabaco", "tobacco", 4], ["La", "Cafeína", "caffeine", 4], ["El", "Éxtasis", "ecstasy", 4], ["La", "Marihuana", "marijuana", 4], ["El", "LSD", "LSD", 4], ["La", "Mescalina / la mezcalina", "mescaline", 4], ["La", "Psilocibina", "psilocybin", 4], ["Los", "Inhibidores selectivos de la recaptación de serotonina / ISRS", "SSRIs", 4], ["Los", "Inhibidores de la recaptación de noradrenalina y dopamina / IRND", "NDRIs", 4], ["El", "Litio", "lithium", 4], ["La", "Dosis", "dose", 5], ["El", "Litro", "liter", 5], ["El", "Mililitro", "milliliter", 5], ["El", "Gramo", "gram", 5], ["El", "Miligramo", "milligram", 5], ["La", "Onza fluida / la onza líquida", "fluid ounce", 5], ["Una", "Falta de", "a lack of", 5], ["", "Demasiado", "too much", 5], ["La", "Sintomatología", "symptomatology", 6], ["", "Crónico", "chronic", 6], ["", "Ocasional", "occasional", 6], ["", "Prolongado", "prolonged", 6], ["", "Frecuente / común", "frequent / common", 6], ["", "Suicida / la ideación suicida", "suicidal / suicidal ideation", 6], ["La", "Ansiedad", "anxiety", 6], ["El", "Estrés", "stress", 6], ["El", "Miedo / el terror", "fear / terror", 6], ["La", "Ira / el enfado", "anger", 6], ["La", "Tristeza", "sadness", 6], ["La", "Irritabilidad", "irritability", 6], ["La", "Confusión", "confusion", 6], ["Los", "Sentimientos negativos", "negative feelings", 6], ["Los", "Sentimientos positivos", "positive feelings", 6], ["El", "Humor / el ánimo", "mood", 6], ["El", "Delirio", "delirium", 6], ["La", "Alucinación auditiva / visual", "auditory / visual hallucination", 6], ["La", "Incapacidad / la inutilidad", "incapacity / worthlessness", 6], ["", "Excesivo", "excessive", 6], ["", "Dramático", "dramatic", 6], ["El", "Dolor", "pain", 6], ["El", "Estallido", "outburst", 6], ["La", "Pesadilla", "nightmare", 6], ["El", "Insomnio", "insomnia", 6], ["La", "Hiperactividad", "hyperactivity", 6], ["La", "Catatonia", "catatonia", 6], ["La", "Excitación", "excitation", 6], ["La", "Euforia", "euphoria", 6], ["La", "Somnolencia", "drowsiness", 6], ["La", "Intranquilidad", "restlessness", 6], ["La", "Agitación", "agitation", 6], ["La", "Náusea", "nausea", 6], ["El", "Sueño ligero", "light sleep", 6], ["El", "Sueño pesado", "deep sleep", 6], ["", "Errático", "erratic", 6], ["", "Maniático", "manic", 6]];
+const SECS=["Estructuras del cerebro", "Química del cerebro", "Hormonas secretadas en el cerebro", "Condiciones y psicopatía", "Sustancias", "Unidades de medida", "La sintomatología"];
+let filter="all", mBest={};
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const pool=()=>filter==="all"?V:V.filter(v=>v[3]===+filter);
+const withArt=()=>pool().filter(v=>v[0]);
+const catName=v=>SECS[v[3]];
+
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{
+  document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
+  document.querySelectorAll(".panel").forEach(x=>x.classList.remove("active"));
+  t.classList.add("active");$("panel-"+t.dataset.panel).classList.add("active");
+});
+
+/* chips de categoría */
+(function buildChips(){
+  const chips=$("chips");
+  const mk=(key,label,count)=>{
+    const b=document.createElement("button");
+    b.className="chip"+(String(key)===String(filter)?" active":"");
+    b.textContent=label+" ("+count+")";
+    b.onclick=()=>{filter=String(key);document.querySelectorAll(".chip").forEach(c=>c.classList.remove("active"));b.classList.add("active");initCards();initQuiz();initMatch();initArt();};
+    chips.appendChild(b);
+  };
+  mk("all","Todas",V.length);
+  SECS.forEach((name,i)=>mk(i,name,V.filter(v=>v[3]===i).length));
+})();
+
+/* TARJETAS */
+let deck=[],idx=0;const fc=$("flashcard");
+function renderCard(){
+  if(!deck.length)return;
+  const v=deck[idx];fc.classList.remove("flipped");
+  const fill=()=>{$("fc-art").textContent=v[0]||"";$("fc-es").textContent=v[1];$("fc-en").textContent=v[2];$("fc-cat").textContent=catName(v);$("fc-cat2").textContent=catName(v);$("fc-count").textContent=(idx+1)+" / "+deck.length;};
+  if(fc.classList.contains("flipped"))setTimeout(fill,250);else fill();
+}
+function initCards(){deck=shuffle(pool());idx=0;renderCard();}
+fc.onclick=()=>fc.classList.toggle("flipped");
+fc.onkeydown=e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();fc.classList.toggle("flipped");}};
+$("fc-prev").onclick=()=>{idx=(idx-1+deck.length)%deck.length;renderCard();};
+$("fc-next").onclick=()=>{idx=(idx+1)%deck.length;renderCard();};
+$("fc-shuffle").onclick=initCards;
+
+/* QUIZ EN -> ES */
+let qs=[],qi=0,qScore=0;
+function initQuiz(){const p=shuffle(pool());qs=p.slice(0,Math.min(10,p.length));qi=0;qScore=0;renderQ();}
+function renderQ(){
+  const b=$("q-body");$("q-progress").style.width=(qs.length?qi/qs.length*100:0)+"%";
+  if(qi>=qs.length){const pct=qs.length?Math.round(qScore/qs.length*100):0;
+    b.innerHTML='<div class="finish"><div class="emoji">'+(pct>=80?"🏆":pct>=50?"💪":"📖")+'</div><h2>'+qScore+' de '+qs.length+' aciertos</h2><p style="color:var(--muted);margin-bottom:18px">'+(pct>=80?"¡Excelente!":pct>=50?"¡Bien! Repasa con las tarjetas.":"Repasa con las tarjetas y reintenta.")+'</p><button class="btn primary" onclick="initQuiz()">🔄 Jugar otra vez</button></div>';
+    $("q-progress").style.width="100%";return;}
+  const v=qs[qi];const others=shuffle(V.filter(x=>x[1]!==v[1])).slice(0,3);
+  const options=shuffle([[v[1],true],...others.map(o=>[o[1],false])]);
+  b.innerHTML='<div class="qprompt">Pregunta '+(qi+1)+' de '+qs.length+' · '+catName(v)+'</div><div class="qterm">¿Cómo se dice «'+v[2]+'»?</div><div class="opts">'+options.map(o=>'<button class="opt" data-ok="'+o[1]+'">'+o[0]+'</button>').join("")+'</div><div style="margin-top:18px"><span class="score">Aciertos: '+qScore+'</span></div>';
+  b.querySelectorAll(".opt").forEach(btn=>btn.onclick=()=>{const ok=btn.dataset.ok==="true";b.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.dataset.ok==="true")x.classList.add("correct");});if(!ok)btn.classList.add("wrong");else qScore++;setTimeout(()=>{qi++;renderQ();},ok?700:1400);});
+}
+
+/* EMPAREJAR */
+let mSel=null,mDone=0,mTimer=null,mSec=0;
+function initMatch(){
+  clearInterval(mTimer);mSec=0;mDone=0;mSel=null;
+  $("m-time").textContent="0 s";
+  const best=mBest[filter];$("m-best").textContent=best?best+" s":"—";
+  const p=pool(),n=Math.min(8,p.length);$("m-pairs").textContent="0/"+n;
+  const grid=$("m-grid");const pairs=shuffle(p).slice(0,n);
+  const cells=shuffle([...pairs.map((x,i)=>({t:x[1],id:i,en:false})),...pairs.map((x,i)=>({t:x[2],id:i,en:true}))]);
+  grid.innerHTML="";let started=false;
+  cells.forEach(c=>{const b=document.createElement("button");b.className="mcell"+(c.en?" en":"");b.textContent=c.t;b.dataset.id=c.id;
+    b.onclick=()=>{
+      if(!started){started=true;mTimer=setInterval(()=>{mSec++;$("m-time").textContent=mSec+" s";},1000);}
+      if(b.classList.contains("done"))return;
+      if(!mSel){mSel=b;b.classList.add("sel");return;}
+      if(mSel===b){b.classList.remove("sel");mSel=null;return;}
+      if(mSel.dataset.id===b.dataset.id){
+        mSel.classList.add("done");b.classList.add("done");mSel.classList.remove("sel");mSel=null;mDone++;
+        $("m-pairs").textContent=mDone+"/"+n;
+        if(mDone===n){clearInterval(mTimer);if(!mBest[filter]||mSec<mBest[filter]){mBest[filter]=mSec;$("m-best").textContent=mSec+" s";}
+          setTimeout(()=>{grid.innerHTML='<div class="finish" style="grid-column:1/-1"><div class="emoji">🏆</div><h2>¡'+n+' parejas en '+mSec+' s!</h2><button class="btn primary" onclick="initMatch()">🔄 Otra ronda</button></div>';},400);}
+      } else {
+        const a=mSel,c2=b;a.classList.add("shake");c2.classList.add("shake");
+        setTimeout(()=>{a.classList.remove("shake","sel");c2.classList.remove("shake");},320);mSel=null;
+      }
+    };
+    grid.appendChild(b);
+  });
+}
+$("m-new").onclick=initMatch;
+
+/* EL ARTÍCULO */
+let as=[],ai=0,aScore=0;
+const ART_OPTS=["El","La","Los","Las"];
+function initArt(){const p=shuffle(withArt());as=p.slice(0,Math.min(10,p.length));ai=0;aScore=0;renderA();}
+function renderA(){
+  const b=$("a-body");$("a-progress").style.width=(as.length?ai/as.length*100:0)+"%";
+  if(!as.length){b.innerHTML='<div class="finish"><p style="color:var(--muted)">Esta categoría no tiene sustantivos con artículo. Prueba con «Todas» u otra categoría.</p></div>';return;}
+  if(ai>=as.length){const pct=Math.round(aScore/as.length*100);
+    b.innerHTML='<div class="finish"><div class="emoji">'+(pct>=80?"🏆":pct>=50?"💪":"📖")+'</div><h2>'+aScore+' de '+as.length+' aciertos</h2><p style="color:var(--muted);margin-bottom:18px">El género: memoriza el artículo junto con la palabra.</p><button class="btn primary" onclick="initArt()">🔄 Jugar otra vez</button></div>';
+    $("a-progress").style.width="100%";return;}
+  const v=as[ai];const correct=v[0];
+  b.innerHTML='<div class="qprompt">Pregunta '+(ai+1)+' de '+as.length+' · '+catName(v)+'</div><div class="qterm">____ '+v[1].toLowerCase()+'</div><div class="opts">'+ART_OPTS.map(o=>'<button class="opt" data-a="'+o+'">'+o+'</button>').join("")+'</div><div style="margin-top:18px"><span class="score">Aciertos: '+aScore+'</span></div>';
+  b.querySelectorAll(".opt").forEach(btn=>btn.onclick=()=>{const ok=btn.dataset.a===correct;b.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.dataset.a===correct)x.classList.add("correct");});if(!ok)btn.classList.add("wrong");else aScore++;setTimeout(()=>{ai++;renderA();},ok?600:1200);});
+}
+
+initCards();initQuiz();initMatch();initArt();
+</script>
+</body>
+</html>
